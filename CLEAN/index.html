@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Venancio - Proposta Inteligente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-wrapper">
+                <img src="imagens/logo.jpeg" alt="Logo Venancio" class="main-logo">
+            </div>
+            <h1 class="company-title">VENANCIO</h1>
+            <p class="tagline">LIMPEZA DE ESTOFADOS</p>
+        </header>
+
+        <main class="app-content">
+            <section class="card" id="uploadCard">
+                <input type="file" id="imageInput" accept="image/*" capture="camera" hidden>
+                <label for="imageInput" class="upload-area">
+                    <div class="icon-box" id="mainIcon"><i class="fas fa-camera"></i></div>
+                    <h3 id="statusText">Analisar Estofado</h3>
+                    <p id="subStatusText">Toque para fotografar o item</p>
+                </label>
+                <div id="previewWrapper" class="preview-container" style="display:none;">
+                    <div class="scanner-effect"></div>
+                    <img id="imagePreview" src="">
+                </div>
+            </section>
+
+            <section class="card" id="analysisCard" style="display:none;">
+                <div class="form-modern">
+                    <div class="input-group">
+                        <label><i class="fas fa-robot"></i> ITEM DETECTADO PELA IA</label>
+                        <select id="itemTypeSelect" class="input-modern">
+                            <option value="Sofá 2 Lugares">Sofá 2 Lugares</option>
+                            <option value="Sofá 3 Lugares">Sofá 3 Lugares</option>
+                            <option value="Sofá 4 Lugares">Sofá 4 Lugares</option>
+                            <option value="Colchão Solteiro">Colchão Solteiro</option>
+                            <option value="Colchão Casal">Colchão Casal</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>NOME DO CLIENTE</label>
+                        <input type="text" id="clientName" class="input-modern" placeholder="Nome completo">
+                    </div>
+                    <div class="input-group">
+                        <label>WHATSAPP</label>
+                        <input type="tel" id="clientPhone" class="input-modern" placeholder="Ex: 85996475654">
+                    </div>
+                    <div class="input-group">
+                        <label>VALOR DO INVESTIMENTO</label>
+                        <div class="price-input-container">
+                            <span>R$</span>
+                            <input type="number" id="finalPrice" step="0.01">
+                        </div>
+                    </div>
+                </div>
+                <button id="generatePdfBtn" class="btn-primary">
+                    <span>GERAR PROPOSTA</span>
+                    <i class="fas fa-file-pdf"></i>
+                </button>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
